@@ -1,0 +1,11 @@
+# Environment variables
+.env
+.env*.local
+
+# Dependencies and build output
+node_modules
+.next
+*.tsbuildinfo
+
+# System files
+.DS_Store
