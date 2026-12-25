@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "deslop": {
+      "source": "brianlovin/agent-config",
+      "sourceType": "github",
+      "skillPath": "skills/deslop/SKILL.md",
+      "computedHash": "f949bc0e44dd84a07686a33bc471f4b0295a8444c40cb66e2e7c77ba52154fea"
+    },
+    "cleanup-comments": {
+      "source": "brianlovin/agent-config",
+      "sourceType": "github",
+      "skillPath": "skills/cleanup-comments/SKILL.md",
+      "computedHash": "f52695908e3e89a3938e8774e7c78518e858ea837f28174dfcc1f24751df96e2"
+    }
+  }
+}
