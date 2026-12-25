@@ -1,0 +1,91 @@
+{
+  "products": [
+    {
+      "id": "mifos-x",
+      "name": "Mifos X",
+      "description": "Core banking platform for client onboarding, loans, savings and accounting, built on Apache Fineract."
+    },
+    {
+      "id": "mifos-web-app",
+      "name": "Mifos Web App",
+      "description": "Angular web client that staff use to work with Mifos X and Apache Fineract."
+    },
+    {
+      "id": "mifos-mobile",
+      "name": "Mifos Mobile",
+      "description": "Self-service app that lets customers check balances, transfer money and apply for loans."
+    },
+    {
+      "id": "payment-hub-ee",
+      "name": "Payment Hub EE",
+      "description": "Payment orchestration layer that connects financial institutions to payment schemes."
+    },
+    {
+      "id": "mifos-gazelle",
+      "name": "Mifos Gazelle",
+      "description": "Deployment tool that sets up Mifos X, Payment Hub EE and related services on Kubernetes."
+    }
+  ],
+  "sources": [
+    {
+      "id": "mifos-x-user-guide",
+      "name": "Mifos X User Zone",
+      "product": "mifos-x",
+      "audience": "user",
+      "provider": "confluence",
+      "config": { "spaceKey": "docs" }
+    },
+    {
+      "id": "mifos-x-product",
+      "name": "Mifos X product pages",
+      "product": "mifos-x",
+      "audience": "implementer",
+      "provider": "confluence",
+      "config": { "pageId": "4391632921" }
+    },
+    {
+      "id": "mifos-developer-zone",
+      "name": "Mifos Developer Zone",
+      "product": "mifos-x",
+      "audience": "developer",
+      "provider": "confluence",
+      "config": { "spaceKey": "MDZ" }
+    },
+    {
+      "id": "mifos-web-app-docs",
+      "name": "Web App repository docs",
+      "product": "mifos-web-app",
+      "audience": "developer",
+      "provider": "readme",
+      "config": { "owner": "openMF", "repo": "web-app", "basePath": "docs" }
+    },
+    {
+      "id": "mifos-mobile-product",
+      "name": "Mifos Mobile product pages",
+      "product": "mifos-mobile",
+      "audience": "implementer",
+      "provider": "confluence",
+      "config": { "pageId": "4590927944" }
+    },
+    {
+      "id": "payment-hub-ee-product",
+      "name": "Payment Hub EE product page",
+      "product": "payment-hub-ee",
+      "audience": "implementer",
+      "provider": "confluence",
+      "config": { "pageId": "4392026157" }
+    },
+    {
+      "id": "mifos-gazelle-docs",
+      "name": "Mifos Gazelle repository docs",
+      "product": "mifos-gazelle",
+      "audience": "implementer",
+      "provider": "readme",
+      "config": {
+        "owner": "openMF",
+        "repo": "mifos-gazelle",
+        "basePath": "docs"
+      }
+    }
+  ]
+}
