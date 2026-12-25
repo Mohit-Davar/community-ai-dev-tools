@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  # Never stop a release halfway
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The next version is worked out from the full history and its tags
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      - name: Determine next version
+        id: version
+        run: echo "next=$(bash .github/scripts/next-version.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check and build
+        run: |
+          bun run typecheck
+          bun run lint
+          bun run test
+          bun run build
+
+      # GitHub runs dist/index.js from the tag. It is committed there only, so
+      # the build output stays out of the branches.
+      - name: Publish release
+        if: steps.version.outputs.next != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --force dist
+          git commit --no-verify -m "chore(release): build $VERSION"
+
+          # v1 always points at the latest v1.x.x
+          MAJOR="${VERSION%%.*}"
+          git tag "$VERSION"
+          git tag --force "$MAJOR"
+          git push origin "refs/tags/$VERSION"
+          git push origin --force "refs/tags/$MAJOR"
+          gh release create "$VERSION" --title "$VERSION" --generate-notes

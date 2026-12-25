@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: GitHub Action
+            directory: .
+            scripts: typecheck lint test build
+          - name: Documentation ingestion
+            directory: documentation-ingestion
+            scripts: typecheck lint test
+          - name: Documentation interface
+            directory: documentation-interface
+            scripts: typecheck lint build
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run ${{ matrix.scripts }}
+        env:
+          SCRIPTS: ${{ matrix.scripts }}
+        run: |
+          for script in $SCRIPTS; do
+            echo "::group::$script"
+            bun run "$script"
+            echo "::endgroup::"
+          done
