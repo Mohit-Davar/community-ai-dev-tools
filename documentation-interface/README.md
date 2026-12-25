@@ -4,6 +4,8 @@ Web portal for Mifos documentation. It shows pages from Confluence, GitBook and 
 
 The content comes from the [documentation ingestion](../documentation-ingestion/) server.
 
+![Searching the portal for "loan officer"](../images/portal-search.png)
+
 ## Run it
 
 You need [Bun](https://bun.sh) 1.4 or newer.
