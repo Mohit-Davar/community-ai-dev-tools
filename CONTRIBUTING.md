@@ -21,10 +21,11 @@ CI runs these on every pull request. Run them in the project you changed:
 | Mifos Hawk (root)          | `bun run typecheck`, `bun run lint`, `bun run test`, `bun run build` |
 | `documentation-ingestion/` | `bun run typecheck`, `bun run lint`, `bun run test`                  |
 | `documentation-interface/` | `bun run typecheck`, `bun run lint`, `bun run build`                 |
+| `pepper-soup/`             | `bun run typecheck`                                                  |
 
 In the root, use `bun run test`. Plain `bun test` starts Bun's own test runner instead of Vitest.
 
-`bun run fix` fixes lint and formatting problems.
+`bun run fix` fixes lint and formatting problems. Pepper-Soup only has `bun run format`.
 
 ## Branches and commits
 

@@ -30,6 +30,9 @@ jobs:
           - name: Documentation interface
             directory: documentation-interface
             scripts: typecheck lint build
+          - name: Pepper-Soup
+            directory: pepper-soup
+            scripts: typecheck
     defaults:
       run:
         shell: bash

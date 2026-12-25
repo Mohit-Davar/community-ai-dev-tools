@@ -4,11 +4,12 @@ Tools that help [Mifos](https://mifos.org) projects review code and keep their d
 
 This is a community project for the Mifos Initiative. It is not an official openMF release yet.
 
-| Project                                             | What it does                                                                                |
-| :-------------------------------------------------- | :------------------------------------------------------------------------------------------ |
-| [Mifos Hawk](#mifos-hawk) (`src/`)                  | GitHub Action that reviews pull requests for security issues and updates docs after a merge |
-| [Documentation ingestion](documentation-ingestion/) | Server that collects docs from Confluence and GitHub into one searchable database           |
-| [Documentation interface](documentation-interface/) | Web portal for reading and searching those docs                                             |
+| Project                                             | What it does                                                                                  |
+| :-------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| [Mifos Hawk](#mifos-hawk) (`src/`)                  | GitHub Action that reviews pull requests for security issues and updates docs after a merge   |
+| [Documentation ingestion](documentation-ingestion/) | Server that collects docs from Confluence and GitHub into one searchable database             |
+| [Documentation interface](documentation-interface/) | Web portal for reading and searching those docs                                               |
+| [Pepper-Soup](pepper-soup/)                         | Pipeline that writes user and developer guides from Jira, Confluence and Excel specifications |
 
 Each project has its own dependencies and README. See [CONTRIBUTING.md](CONTRIBUTING.md) to work on any of them.
 
