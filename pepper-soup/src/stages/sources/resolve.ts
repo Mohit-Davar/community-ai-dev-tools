@@ -128,7 +128,7 @@ export async function resolveSources(options: ResolveOptions): Promise<DocPage[]
     await writeJson(sidebarMapPath, generated);
     const unmatched = generated.entries.filter((entry) => !entry.epicId).length;
     onProgress?.(
-      `Wrote ${sidebarMapPath} (${generated.entries.length} leaves, ${unmatched} unmatched). Review and commit it.`
+      `Wrote ${sidebarMapPath} (${generated.entries.length} leaves, ${unmatched} unmatched). Review it.`
     );
   }
 

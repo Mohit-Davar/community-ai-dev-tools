@@ -38,6 +38,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # private source documents and personal scratch files
 attachments/
 ignore/
+config/sidebar-map.json
 
 # pipeline output
 knowledge-base/

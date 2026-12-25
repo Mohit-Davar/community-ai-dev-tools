@@ -1,0 +1,50 @@
+{
+  "name": "Pepper-Soup",
+  "feature": "pepper-soup",
+  "sidebar": "../attachments/fixed-sidebar.json",
+  "featureMap": "../attachments/features.json",
+  "attachmentsRoot": "../attachments",
+  "sidebarMap": "./sidebar-map.json",
+  "codebase": "../attachments/web-app",
+  "uiMap": "./ui-map.json",
+  "webinar": "../attachments/webinar",
+  "superseded": [
+    {
+      "heading": "^Decision tracker$",
+      "reason": "Log of options discussed while designing; the delivered choice is in the specification sections."
+    },
+    {
+      "heading": "^Questions$",
+      "reason": "Open questions raised during design, not product behaviour."
+    },
+    {
+      "heading": "^(Meeting Recordings|Test Plan|10\\. Testing strategy)$",
+      "reason": "Project records, not product behaviour."
+    },
+    {
+      "heading": "^Discrepancies matrix$",
+      "reason": "Comparison of results with another core banking system during analysis, not product behaviour."
+    },
+    {
+      "heading": "^Current behaviour$",
+      "reason": "Behaviour before the enhancement the page specifies."
+    },
+    {
+      "file": "Interest Calculcation\\.xlsx$",
+      "reason": "Early analysis of formula options (current behaviour, fix 1, fix 2); the EMI & Interest calculator holds the delivered formulas."
+    },
+    {
+      "sheet": "current",
+      "reason": "Sheets of Fineract's behaviour before the enhancement (current behaviour, current working, current example)."
+    },
+    {
+      "sheet": "^copy of ",
+      "reason": "Scratch copies of other sheets in the same workbook."
+    },
+    {
+      "sheet": "^(2nd option|test|uc for qa)$",
+      "reason": "An alternative option or test cases, not the delivered behaviour."
+    }
+  ],
+  "internalNames": ["PP"]
+}

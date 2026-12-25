@@ -1,0 +1,691 @@
+{
+  "entryPoints": [
+    {
+      "id": "loan_account",
+      "description": "the loan account page",
+      "steps": [
+        "Select **Institution** > **Clients** and open the client.",
+        "Under **Loan Accounts**, select the loan account."
+      ]
+    },
+    {
+      "id": "loan_account_actions",
+      "description": "the actions menu of a loan account",
+      "steps": [
+        "Select **Institution** > **Clients** and open the client.",
+        "Under **Loan Accounts**, select the loan account.",
+        "Open the **Loan Account Actions** menu (the ☰ button next to the account name)."
+      ]
+    },
+    {
+      "id": "new_loan_account",
+      "description": "the form for a new loan account",
+      "steps": [
+        "Select **Institution** > **Clients** and open the client.",
+        "Open the client actions menu (the ☰ button next to the client name) and select **Applications** > **New Loan Account**."
+      ]
+    },
+    {
+      "id": "loan_product_form",
+      "description": "the loan product form, to create or edit a loan product",
+      "steps": [
+        "Select **Admin** > **Products** > **Loan Products**.",
+        "Select **Create** > **Create Loan Product (Classic)**, or open an existing product and select **Edit**."
+      ]
+    },
+    {
+      "id": "working_capital_product_form",
+      "description": "the working capital product form, to create or edit a working capital product",
+      "steps": [
+        "Select **Admin** > **Products** > **Loan Products**.",
+        "Select **Create** > **Create Working Capital Product**, or open an existing working capital product and select **Edit**."
+      ]
+    },
+    {
+      "id": "products",
+      "description": "the Products page, which lists product settings such as delinquency buckets and breach configuration",
+      "steps": ["Select **Admin** > **Products**."]
+    }
+  ],
+  "mappings": [
+    {
+      "section": "end_user:loan-products/interest-bearing-loans#overview",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-settings-step",
+          "evidence": {
+            "sectionPhrase": "Interest-Bearing",
+            "screenLabel": "Recalculate Interest"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:loan-products/interest-calculation#emi-calculation",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-products/interest-calculation#interest-rates-by-balance-status",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-products/interest-calculation#366-day-year-interest",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-products/interest-calculation#leap-year-interest-calculation",
+      "screens": []
+    },
+    {
+      "section": "end_user:fees/buy-down-fees#buy-down-fees",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-capitalized-income-step",
+          "evidence": {
+            "sectionPhrase": "Buy-Down Fees",
+            "screenLabel": "Enable Buy down fee"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/loan-buy-down-fees-tab",
+          "evidence": {
+            "sectionPhrase": "Buy-Down Fees",
+            "screenLabel": "Buy Down Fees"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:fees/capitalized-income#capitalized-income",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-capitalized-income-step",
+          "evidence": {
+            "sectionPhrase": "Capitalized Income",
+            "screenLabel": "Enable income capitalization"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/loan-deferred-income-tab",
+          "evidence": {
+            "sectionPhrase": "Capitalized Income",
+            "screenLabel": "Capitalized Income"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:fees/classification#fee-classification",
+      "screens": []
+    },
+    {
+      "section": "end_user:fees/charge-amortization#charge-amortization",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-deferred-income-tab",
+          "evidence": {
+            "sectionPhrase": "Amortization",
+            "screenLabel": "Amortized Amount"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:working-capital/eir-product#effective-interest-rate-product",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-terms-step",
+          "evidence": {
+            "sectionPhrase": "Effective Interest Rate",
+            "screenLabel": "Annual EIR"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:working-capital/delinquency-restrictions#delinquency-restrictions",
+      "screens": []
+    },
+    {
+      "section": "end_user:working-capital/transaction-types#transaction-types",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/working-capital/loan-account-actions/prepay-loan",
+          "evidence": {
+            "sectionPhrase": "Transaction Types",
+            "screenLabel": "Transaction Amount"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/working-capital/loan-account-actions/recovery-payment",
+          "evidence": {
+            "sectionPhrase": "Transaction Types",
+            "screenLabel": "Pending Recovery"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:working-capital/accounting#accounting",
+      "screens": []
+    },
+    {
+      "section": "end_user:working-capital/breach-management#breach-management",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/working-capital/breach-configuration",
+          "evidence": {
+            "sectionPhrase": "Breach Management",
+            "screenLabel": "Breach"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/working-capital/loan-breach-schedule-tab",
+          "evidence": {
+            "sectionPhrase": "Breach Management",
+            "screenLabel": "Breach Periods"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/working-capital/loan-breach-actions-tab",
+          "evidence": {
+            "sectionPhrase": "Breach Management",
+            "screenLabel": "Pause Timeline"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:working-capital/projected-balances#projected-balances",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/working-capital/loan-amortization-schedule-tab",
+          "evidence": {
+            "sectionPhrase": "Projected Balances",
+            "screenLabel": "Projected"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:loan-products/bnpl#pay-in-30-days",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-products/bnpl#pay-in-3-and-pay-in-4",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-products/repayment-schedule#repayment-due-date-strategy",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-terms-step",
+          "evidence": {
+            "sectionPhrase": "Repayment Due Date",
+            "screenLabel": "Installment day calculation from"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:loan-origination/repayment-summary#repayment-summary-before-origination",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-origination/loan-originator#loan-originator-details",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-originators-tab",
+          "evidence": {
+            "sectionPhrase": "Loan Originator",
+            "screenLabel": "Loan Originators"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/attach-originator",
+          "evidence": {
+            "sectionPhrase": "Loan Originator",
+            "screenLabel": "Loan Originator"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-account-stepper/loans-account-details-step",
+          "evidence": {
+            "sectionPhrase": "Loan Originator",
+            "screenLabel": "Loan Originator"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:loan-origination/down-payments#down-payments",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-settings-step",
+          "evidence": {
+            "sectionPhrase": "Down Payments",
+            "screenLabel": "Enable Down Payment"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:loan-origination/same-day-scenarios#same-day-disbursement-and-installments",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-origination/delayed-captures#delayed-captures-and-full-term-tranches",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-settings-step",
+          "evidence": {
+            "sectionPhrase": "Full-Term Tranches",
+            "screenLabel": "Allow full term for each tranche"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/loan-tranche-details",
+          "evidence": {
+            "sectionPhrase": "Full-Term Tranches",
+            "screenLabel": "Loan Tranche Details"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:loan-origination/backdated-loans#backdated-loans",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-origination/fixed-length-loans#fixed-length-loans",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-origination/lifecycle-dates#loan-lifecycle-dates",
+      "screens": []
+    },
+    {
+      "section": "end_user:loan-origination/loan-submission-api#loan-application-fields",
+      "screens": []
+    },
+    {
+      "section": "end_user:interest/interest-transactions#interest-waivers",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/waive-interest",
+          "evidence": {
+            "sectionPhrase": "Interest Waivers",
+            "screenLabel": "Interest waived on"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:interest/interest-transactions#interest-refunds",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-interest-refund-step",
+          "evidence": {
+            "sectionPhrase": "Interest Refunds",
+            "screenLabel": "Supported Interest Refund Types"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:interest/rate-changes#overview",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/loan-reschedule",
+          "evidence": {
+            "sectionPhrase": "Overview",
+            "screenLabel": "Adjust interest rates for remainder of loan"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:interest/rate-changes#backdated-rate-changes",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/loan-reschedule",
+          "evidence": {
+            "sectionPhrase": "Backdated Rate Changes",
+            "screenLabel": "New Interest Rate"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:interest/timing#first-day-interest",
+      "screens": []
+    },
+    {
+      "section": "end_user:interest/timing#early-and-late-repayment-interest",
+      "screens": []
+    },
+    {
+      "section": "end_user:interest/accruals#accrual-rules",
+      "screens": []
+    },
+    {
+      "section": "end_user:interest/accruals#progressive-loan-accruals",
+      "screens": []
+    },
+    {
+      "section": "end_user:interest/accruals#accrual-activity-on-installment-dates",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-accounting-step",
+          "evidence": {
+            "sectionPhrase": "Accrual Activity on Installment Dates",
+            "screenLabel": "Enable Accrual Activity Posting on Installment Due Date"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:interest/accruals#pausing-and-resuming-accruals",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/add-interest-pause",
+          "evidence": {
+            "sectionPhrase": "Pausing and Resuming Accruals",
+            "screenLabel": "Start Date"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:interest/accruals#real-time-charge-accruals",
+      "screens": []
+    },
+    {
+      "section": "end_user:repayments/allocation-strategies#payment-allocation-strategies",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-payment-strategy-step/advance-payment-allocation-tab",
+          "evidence": {
+            "sectionPhrase": "Payment Allocation Strategies",
+            "screenLabel": "Payment Allocation Rule"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:repayments/configurable-allocations#configurable-payment-allocations",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-payment-strategy-step/advance-payment-allocation-tab",
+          "evidence": {
+            "sectionPhrase": "Configurable Payment Allocations",
+            "screenLabel": "Payment Allocation Rule"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:repayments/in-advance-rules#in-advance-allocation-rules",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-payment-strategy-step/advance-payment-allocation-tab",
+          "evidence": {
+            "sectionPhrase": "In-Advance Allocation Rules",
+            "screenLabel": "Future Installment Allocation Rule"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:repayments/next-last-instalment#next-and-last-installment-allocation",
+      "screens": [
+        {
+          "screen": "src/app/products/loan-products/loan-product-stepper/loan-product-payment-strategy-step/advance-payment-allocation-tab",
+          "evidence": {
+            "sectionPhrase": "Next and Last Installment Allocation",
+            "screenLabel": "Future Installment Allocation Rule"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:repayments/credit-adjustments#credit-adjustments",
+      "screens": []
+    },
+    {
+      "section": "end_user:repayments/payoff#loan-payoff",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/prepay-loan",
+          "evidence": {
+            "sectionPhrase": "Loan Payoff",
+            "screenLabel": "Transaction Date"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:chargebacks/distribution#chargeback-distribution",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/transactions/view-transaction",
+          "evidence": {
+            "sectionPhrase": "Chargeback",
+            "screenLabel": "Chargeback"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:chargebacks/interest#interest-on-chargebacks",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/transactions/view-transaction",
+          "evidence": {
+            "sectionPhrase": "Chargeback",
+            "screenLabel": "Chargeback"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:restructuring/re-aging#re-aging",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/loan-reaging",
+          "evidence": {
+            "sectionPhrase": "Re-aging",
+            "screenLabel": "Interest Handling"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:restructuring/re-amortization#re-amortization",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/loan-reamortize",
+          "evidence": {
+            "sectionPhrase": "Re-amortization",
+            "screenLabel": "Interest Handling"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:restructuring/schedule-recalculation#schedule-recalculation-for-overdue-loans",
+      "screens": []
+    },
+    {
+      "section": "end_user:collections/buckets#delinquency-buckets",
+      "screens": [
+        {
+          "screen": "src/app/products/manage-delinquency-buckets/delinquency-bucket",
+          "evidence": {
+            "sectionPhrase": "Delinquency Buckets",
+            "screenLabel": "Delinquency Bucket"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:collections/pausing-delinquency#pausing-delinquency",
+      "screens": [
+        {
+          "screen": "src/app/loans/custom-dialog/loan-delinquency-action-dialog",
+          "evidence": {
+            "sectionPhrase": "Pausing Delinquency",
+            "screenLabel": "Loan Delinquency Actions"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/loan-delinquency-tags-tab",
+          "evidence": {
+            "sectionPhrase": "Pausing Delinquency",
+            "screenLabel": "Pause Active"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:collections/payment-holidays#payment-holidays",
+      "screens": []
+    },
+    {
+      "section": "end_user:collections/programs#collections-programs",
+      "screens": []
+    },
+    {
+      "section": "end_user:recovery/charge-off#charge-off",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/charge-off",
+          "evidence": {
+            "sectionPhrase": "Charge-Off",
+            "screenLabel": "Reason for Charge-Off"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/working-capital/loan-account-actions/charge-off",
+          "evidence": {
+            "sectionPhrase": "Charge-Off",
+            "screenLabel": "Charge-Off Amount"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:recovery/charge-off-balances#charge-off-balances",
+      "screens": []
+    },
+    {
+      "section": "end_user:recovery/charge-off-interest-accruals#charge-off-interest-accruals",
+      "screens": []
+    },
+    {
+      "section": "end_user:recovery/charge-off-interest-due#charge-off-interest-due",
+      "screens": []
+    },
+    {
+      "section": "end_user:recovery/write-off#write-off",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/write-off-page",
+          "evidence": {
+            "sectionPhrase": "Write-Off",
+            "screenLabel": "Reason for Write-Off"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/working-capital/loan-account-actions/write-off",
+          "evidence": {
+            "sectionPhrase": "Write-Off",
+            "screenLabel": "Reason for Write-Off"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:recovery/contract-termination#contract-termination",
+      "screens": []
+    },
+    {
+      "section": "end_user:recovery/future-dated-termination#future-dated-termination-and-loan-withdrawal",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/withdrawn-by-client",
+          "evidence": {
+            "sectionPhrase": "Loan Withdrawal",
+            "screenLabel": "Withdrawn On"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:assets-investors/asset-externalization#asset-externalization",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/asset-transfer-loan",
+          "evidence": {
+            "sectionPhrase": "Asset Externalization",
+            "screenLabel": "Owner External Id"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/external-asset-owner-tab",
+          "evidence": {
+            "sectionPhrase": "Asset Externalization",
+            "screenLabel": "Active Asset Transfer"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:assets-investors/investor-module#investor-module",
+      "screens": []
+    },
+    {
+      "section": "end_user:assets-investors/investor-module-enhancements#investor-module-2-0",
+      "screens": []
+    },
+    {
+      "section": "end_user:assets-investors/asset-ownership-transfer#asset-ownership-transfer",
+      "screens": [
+        {
+          "screen": "src/app/loans/loans-view/loan-account-actions/asset-transfer-loan",
+          "evidence": {
+            "sectionPhrase": "Asset Ownership Transfer",
+            "screenLabel": "Transfer External Id"
+          }
+        },
+        {
+          "screen": "src/app/loans/loans-view/external-asset-owner-tab",
+          "evidence": {
+            "sectionPhrase": "Asset Ownership Transfer",
+            "screenLabel": "Owner External Id"
+          }
+        }
+      ]
+    },
+    {
+      "section": "end_user:accounting-reporting/financial-year-end#financial-year-end",
+      "screens": []
+    },
+    {
+      "section": "end_user:accounting-reporting/transaction-summary#transaction-summary-report",
+      "screens": []
+    },
+    {
+      "section": "end_user:accounting-reporting/trial-balance#trial-balance-report",
+      "screens": []
+    },
+    {
+      "section": "end_user:accounting-reporting/journal-entry-aggregation#journal-entry-aggregation",
+      "screens": []
+    },
+    {
+      "section": "end_user:accounting-reporting/entry-verification#accounting-entry-verification",
+      "screens": []
+    }
+  ]
+}
